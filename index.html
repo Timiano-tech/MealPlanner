@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1e4d35">
+    <meta name="description"
+        content="Find recipes, plan your week, build a shopping list and estimate nutrition for every meal.">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e2602f'/%3E%3Ctext x='5' y='24' font-family='Georgia' font-size='22' fill='%23fffaf0'%3EM%3C/text%3E%3C/svg%3E">
+    <title>Mise — Recipes, Planned</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500&family=Caveat:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="masthead">
+        <div class="mastheadInner">
+            <a class="wordmark" href="#top">Mise<em>.</em></a>
+            <nav class="navLinks" aria-label="Sections">
+                <a href="#findSection">Recipes</a>
+                <a href="#plannerSection">The week</a>
+                <a href="#shoppingSection">Shopping</a>
+            </nav>
+            <span class="mastheadMeta">Good food, sorted</span>
+        </div>
+    </div>
+
+    <header class="hero" id="top">
+        <div class="heroGrid">
+            <div class="heroCopy">
+                <p class="kicker">The weekly table</p>
+                <h1 class="heroTitle">Eat well,<br><em>every single day.</em></h1>
+                <p class="heroDevel">Find a recipe you actually want to cook, drop it into the week, and let the
+                    shopping list write itself. Nutrition notes included.</p>
+                <a class="textLink" href="#findSection">Browse the recipes <span aria-hidden="true">→</span></a>
+                <p class="heroNote">No sign-up. Just good food.</p>
+            </div>
+
+            <figure class="heroFigure">
+                <div class="figureFrame">
+                    <div class="figureImg" role="img" aria-label="A bowl of fresh pasta"></div>
+                    <span class="photoBadge">Editor's pick</span>
+                </div>
+                <figcaption class="figureCaption"><span>Fig. 01 / The good stuff</span><span>Mise en place</span>
+                </figcaption>
+                <span class="scribble">p.s. double the parmesan</span>
+            </figure>
+        </div>
+    </header>
+
+    <div class="ticker" aria-hidden="true">
+        <div class="tickerTrack">
+            <span>Fresh ideas</span><b>✳</b><span>Weekly plans</span><b>✳</b><span>One shopping list</span><b>✳</b>
+            <span>Fresh ideas</span><b>✳</b><span>Weekly plans</span><b>✳</b><span>One shopping list</span><b>✳</b>
+        </div>
+    </div>
+
+    <main>
+        <section class="section" id="findSection">
+            <div class="sectionHead">
+                <div class="sectionIndex">01 / Browse</div>
+                <h2 class="sectionTitle">Recipes worth making</h2>
+                <div class="sectionDesc">
+                    <p>Search by name or main ingredient, or browse by category.</p>
+                </div>
+            </div>
+
+            <form id="searchForm" class="searchForm">
+                <select id="searchMode" aria-label="Search type">
+                    <option value="name">Recipe name</option>
+                    <option value="ingredient">Main ingredient</option>
+                </select>
+                <input id="searchInput" placeholder="chicken, pasta, salmon..." required>
+                <button class="solidButton" type="submit">Find recipes <span aria-hidden="true">→</span></button>
+            </form>
+
+            <label class="categoryRow" for="categorySelect">
+                <span>Or browse the shelves</span>
+                <select id="categorySelect">
+                    <option value="">Choose a category</option>
+                </select>
+            </label>
+
+            <p id="status" class="status" role="status"></p>
+            <div id="results" class="results"></div>
+        </section>
+
+        <section class="section" id="plannerSection">
+            <div class="sectionHead">
+                <div class="sectionIndex">02 / Plan</div>
+                <h2 class="sectionTitle">Your week, all planned</h2>
+                <div class="sectionDesc">
+                    <p>Click a meal to revisit it. Use remove to clear a slot.</p>
+                    <button id="clearPlan" class="textButton" type="button">Clear the whole plan</button>
+                </div>
+            </div>
+            <div class="planScroll">
+                <div id="planner"></div>
+            </div>
+        </section>
+
+        <section class="section" id="shoppingSection">
+            <div class="sectionHead">
+                <div class="sectionIndex">03 / Shop</div>
+                <h2 class="sectionTitle">Take this to the store</h2>
+                <div class="sectionDesc">
+                    <p>Everything you planned, combined into one list. Tick things off as you go.</p>
+                </div>
+            </div>
+            <div id="shopping">
+                <p class="note">Add meals to your plan to build a shopping list.</p>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="recipeDialog"></dialog>
+
+    <footer>
+        <span class="footerMark">Mise<em>.</em></span>
+        <p>Recipes from TheMealDB. Nutrition from Open Food Facts, under the Open Database License. Estimates are just
+            that — estimates.</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
