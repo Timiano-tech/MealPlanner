@@ -43,7 +43,7 @@ MealPlanner/
 ## How the two APIs work together
 
 1. TheMealDB gives the recipe and its ingredient list with measures.
-2. For each of the first few ingredients, Open Food Facts is searched by name and the best matching product is used for nutrition per 100 g.
+2. For each of the first few ingredients, Open Food Facts is searched through its CORS-enabled Search-a-licious API and the best matching product is used for nutrition per 100 g.
 3. Ingredients with a weight, such as 200g, are converted to grams and added to a total. Measures such as cups or tablespoons cannot be converted reliably, so they are shown but not counted.
 
 ## Things to know

@@ -11,8 +11,8 @@ function round(value) {
 }
 
 // Picks the product that best matches the ingredient name and has calorie data.
-export function pickBest(products, term) {
-    const usable = products.filter((p) => p.nutriments && typeof p.nutriments["energy-kcal_100g"] === "number");
+export function pickBest(hits, term) {
+    const usable = hits.filter((p) => p.nutriments && typeof p.nutriments["energy-kcal_100g"] === "number");
     const firstWord = term.split(" ")[0];
     const nameOf = (p) => (p.product_name || "").toLowerCase();
     const match = usable.find((p) => nameOf(p).includes(term)) ||
@@ -41,11 +41,12 @@ export async function getPer100g(ingredient) {
     const cache = readJson(CACHE_KEY, {});
     if (term in cache) return cache[term];
 
-    const url = "https://world.openfoodfacts.org/cgi/search.pl?search_simple=1&action=process&json=1&page_size=12" +
-        "&fields=product_name,nutriments&search_terms=" + encodeURIComponent(term);
+    // Search-a-licious is the CORS-enabled full-text search API for Open Food Facts.
+    const url = "https://search.openfoodfacts.org/search?q=" + encodeURIComponent(term) +
+        "&page_size=12&fields=product_name,nutriments";
     const data = await getJson(url, OFF_TIMEOUT_MS);
 
-    const result = pickBest(data.products || [], term);
+    const result = pickBest(data.hits || [], term);
     cache[term] = result;
     writeJson(CACHE_KEY, cache);
     return result;
