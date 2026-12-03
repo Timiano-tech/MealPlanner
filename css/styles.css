@@ -104,7 +104,7 @@ input::placeholder {
     font-size: .9rem;
 }
 
-/* ---------- Masthead ---------- */
+/* Masthead */
 
 .masthead {
     background: var(--green);
@@ -164,7 +164,7 @@ input::placeholder {
     color: rgba(253, 246, 232, .55);
 }
 
-/* ---------- Hero ---------- */
+/* Hero */
 
 .hero {
     background: var(--cream);
@@ -301,7 +301,7 @@ input::placeholder {
     white-space: nowrap;
 }
 
-/* ---------- Ticker ---------- */
+/* Ticker */
 
 .ticker {
     overflow: hidden;
@@ -333,7 +333,7 @@ input::placeholder {
     }
 }
 
-/* ---------- Sections ---------- */
+/* Sections */
 
 main {
     max-width: 1180px;
@@ -404,7 +404,7 @@ main {
     color: var(--gold);
 }
 
-/* ---------- Search ---------- */
+/* Search */
 
 .searchForm {
     display: flex;
@@ -490,7 +490,7 @@ main {
     font-size: .55rem;
 }
 
-/* ---------- Recipe cards ---------- */
+/* Recipe cards */
 
 .results {
     display: grid;
@@ -594,7 +594,7 @@ main {
     border-color: var(--orange);
 }
 
-/* ---------- Planner ---------- */
+/* Planner */
 
 .planScroll {
     overflow-x: auto;
@@ -688,7 +688,7 @@ main {
     color: var(--cream);
 }
 
-/* ---------- Shopping ---------- */
+/* Shopping */
 
 #shoppingSection {
     padding: 2.25rem;
@@ -751,7 +751,7 @@ main {
     text-decoration-color: var(--orange);
 }
 
-/* ---------- Recipe sheet ---------- */
+/* Recipe sheet */
 
 dialog {
     width: min(860px, 94vw);
@@ -915,7 +915,7 @@ dialog::backdrop {
     text-decoration: none;
 }
 
-/* ---------- Nutrition ---------- */
+/* Nutrition */
 
 .nutritionBox {
     overflow-x: auto;
@@ -986,7 +986,7 @@ dialog::backdrop {
     font-size: 1.2rem;
 }
 
-/* ---------- Footer ---------- */
+/* Footer */
 
 footer {
     display: flex;
@@ -1019,7 +1019,7 @@ footer p {
     color: var(--green);
 }
 
-/* ---------- Responsive ---------- */
+/* Responsive */
 
 @media (max-width: 960px) {
     .heroGrid {
@@ -1142,7 +1142,7 @@ footer p {
     }
 }
 
-/* ---------- Refinements ---------- */
+/* Refinements */
 
 .pageTexture {
     position: fixed;
@@ -1264,7 +1264,7 @@ footer p {
     margin: 0;
 }
 
-/* Loading placeholders */
+/* Loading */
 
 .skeletonCard {
     overflow: hidden;

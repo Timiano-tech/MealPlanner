@@ -1,10 +1,10 @@
-// TheMealDB: recipes, categories and ingredients. The key 1 is the free public test key.
+// TheMealDB API.
 import { getJson } from "./http.js";
 
 const BASE = "https://www.themealdb.com/api/json/v1/1";
 const mealCache = new Map();
 
-// TheMealDB stores each ingredient in numbered fields. This turns them into one clean list.
+// Build ingredient list.
 export function normalizeMeal(raw) {
     const ingredients = [];
     for (let i = 1; i <= 20; i += 1) {
@@ -24,7 +24,7 @@ export function normalizeMeal(raw) {
     };
 }
 
-// Short version used for result cards and the planner
+// Compact meal for cards.
 function summary(meal) {
     return { id: meal.id, name: meal.name, thumb: meal.thumb };
 }

@@ -1,4 +1,4 @@
-// Safe localStorage helpers. They never throw, so the app still works if storage is blocked.
+// Safe localStorage helpers.
 
 export function readJson(key, fallback) {
     try {

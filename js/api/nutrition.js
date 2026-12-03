@@ -1,5 +1,5 @@
-// Open Food Facts: nutrition per 100 g for an ingredient.
-// Results are saved in localStorage so each ingredient is only searched once.
+// Nutrition per 100 g.
+// Cache results.
 import { getJson } from "./http.js";
 import { readJson, writeJson } from "../utils/storage.js";
 import { OFF_TIMEOUT_MS } from "../config.js";
@@ -10,7 +10,7 @@ function round(value) {
     return Math.round((Number(value) || 0) * 10) / 10;
 }
 
-// Picks the product that best matches the ingredient name and has calorie data.
+// Pick best product match.
 export function pickBest(hits, term) {
     const usable = hits.filter((p) => p.nutriments && typeof p.nutriments["energy-kcal_100g"] === "number");
     const firstWord = term.split(" ")[0];
@@ -35,13 +35,13 @@ export function isCached(ingredient) {
     return ingredient.toLowerCase() in readJson(CACHE_KEY, {});
 }
 
-// Returns an object, or null when no usable product was found.
+// Return null if none found.
 export async function getPer100g(ingredient) {
     const term = ingredient.toLowerCase();
     const cache = readJson(CACHE_KEY, {});
     if (term in cache) return cache[term];
 
-    // Search-a-licious is the CORS-enabled full-text search API for Open Food Facts.
+    // CORS search endpoint.
     const url = "https://search.openfoodfacts.org/search?q=" + encodeURIComponent(term) +
         "&page_size=12&fields=product_name,nutriments";
     const data = await getJson(url, OFF_TIMEOUT_MS);

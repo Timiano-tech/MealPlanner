@@ -7,7 +7,7 @@ function makeSelect(options) {
     return select;
 }
 
-// Fills the dialog with one recipe. Returns the box where the nutrition table will appear.
+// Render one recipe.
 export function renderRecipe(dialog, meal, handlers) {
     clear(dialog);
     const sheet = el("div", undefined, "sheet");
@@ -26,7 +26,7 @@ export function renderRecipe(dialog, meal, handlers) {
     img.className = "detailPhoto";
     sheet.append(img);
 
-    // Add to plan controls
+    // Plan controls
     const daySelect = makeSelect(DAYS);
     const slotSelect = makeSelect(SLOTS);
     const addRow = el("div", undefined, "addRow");
@@ -50,7 +50,7 @@ export function renderRecipe(dialog, meal, handlers) {
     const estimateBtn = button("Estimate nutrition", () => handlers.onEstimate(box, estimateBtn), "textButton");
     sheet.append(estimateBtn, box);
 
-    // Instructions
+    // Method
     sheet.append(el("h3", "Method"));
     const method = el("div", undefined, "method");
     meal.instructions.split(/\r?\n/).filter((line) => line.trim()).forEach((line) => {

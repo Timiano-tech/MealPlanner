@@ -1,4 +1,4 @@
-// Tiny helpers for building page elements safely (textContent never runs HTML).
+// DOM helpers.
 
 export function $(id) {
     return document.getElementById(id);

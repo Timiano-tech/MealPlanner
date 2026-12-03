@@ -1,4 +1,4 @@
-// Entry point: connects the API modules, the plan and the page.
+// App entry point.
 import { searchMeals, filterByIngredient, filterByCategory, getCategories, getMeal } from "./api/meals.js";
 import { getPlan, setMeal, removeMeal, clearPlan, plannedIds } from "./services/planner.js";
 import { buildShoppingList } from "./services/shopping.js";
@@ -14,7 +14,7 @@ import { $, el } from "./utils/dom.js";
 const dialog = $("recipeDialog");
 let shoppingRun = 0;
 
-// Keep the section links in the masthead in sync with the page.
+// Sync active nav.
 
 function setupActiveNav() {
     const links = document.querySelectorAll(".navLinks a");
@@ -102,7 +102,7 @@ async function openMeal(id) {
     }
 }
 
-// Planner and shopping list
+// Planner and shopping
 
 function refreshPlanner() {
     const plan = getPlan();
@@ -125,7 +125,7 @@ async function refreshShopping() {
     }
     try {
         const meals = await Promise.all(ids.map(getMeal));
-        if (run !== shoppingRun) return; // a newer update is already running
+        if (run !== shoppingRun) return; // stale update
         renderShopping($("shopping"), buildShoppingList(meals), checked, (name, isChecked) => {
             const current = readJson("shoppingChecked", []).filter((n) => n !== name);
             if (isChecked) current.push(name);
@@ -139,7 +139,7 @@ async function refreshShopping() {
     }
 }
 
-// Start up
+// Init
 
 async function init() {
     $("searchForm").addEventListener("submit", (e) => {
@@ -185,7 +185,7 @@ async function init() {
         const categories = await getCategories();
         categories.forEach((c) => $("categorySelect").append(new Option(c, c)));
     } catch (error) {
-        // The category list is optional, so the app still works without it.
+        // Categories are optional.
     }
 }
 

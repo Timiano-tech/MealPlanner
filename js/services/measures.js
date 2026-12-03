@@ -1,5 +1,5 @@
-// Turns a measure such as "200g" or "1 1/2 kg" into grams.
-// Measures like "2 tbsp" or "1 cup" cannot be converted reliably, so they return null.
+// Convert measures to grams.
+// Return null if unsupported.
 
 const UNITS = {
     g: 1, gram: 1, grams: 1,

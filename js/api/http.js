@@ -1,4 +1,4 @@
-// One shared helper so every API module handles errors and slow requests the same way.
+// Shared fetch helper.
 
 export async function getJson(url, timeoutMs = 15000) {
     const controller = new AbortController();

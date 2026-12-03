@@ -1,4 +1,4 @@
-// The weekly plan. Each slot is saved as "Monday|Lunch" with a short meal summary.
+// Weekly plan storage.
 import { readJson, writeJson } from "../utils/storage.js";
 
 const KEY = "mealPlan";
@@ -27,7 +27,7 @@ export function clearPlan() {
     writeJson(KEY, plan);
 }
 
-// One id for every planned slot, so a meal planned twice appears twice.
+// Include repeat meals.
 export function plannedIds() {
     return Object.values(plan).map((m) => m.id);
 }

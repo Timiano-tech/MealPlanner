@@ -1,5 +1,5 @@
-// Estimates the nutrition of a recipe from Open Food Facts data.
-// Only ingredients with a weight (such as 200g) can be added to the total.
+// Estimate recipe nutrition.
+// Only weighted ingredients count.
 import { getPer100g, isCached } from "../api/nutrition.js";
 import { parseGrams } from "./measures.js";
 import { MAX_NUTRITION_LOOKUPS, OFF_DELAY_MS } from "../config.js";

@@ -1,4 +1,4 @@
-// Combines the ingredients of every planned meal into one shopping list.
+// Merge planned ingredients.
 
 export function buildShoppingList(meals) {
     const map = new Map();
