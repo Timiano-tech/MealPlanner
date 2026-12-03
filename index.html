@@ -19,6 +19,8 @@
 </head>
 
 <body>
+    <div class="pageTexture" aria-hidden="true"></div>
+
     <div class="masthead">
         <div class="mastheadInner">
             <a class="wordmark" href="#top">Mise<em>.</em></a>
@@ -76,16 +78,29 @@
                     <option value="name">Recipe name</option>
                     <option value="ingredient">Main ingredient</option>
                 </select>
-                <input id="searchInput" placeholder="chicken, pasta, salmon..." required>
+                <label class="searchField">
+                    <span class="searchIcon" aria-hidden="true">⌕</span>
+                    <input id="searchInput" placeholder="chicken, pasta, salmon..." required>
+                </label>
                 <button class="solidButton" type="submit">Find recipes <span aria-hidden="true">→</span></button>
             </form>
 
-            <label class="categoryRow" for="categorySelect">
-                <span>Or browse the shelves</span>
-                <select id="categorySelect">
-                    <option value="">Choose a category</option>
-                </select>
-            </label>
+            <div class="searchBelow">
+                <div class="quickSearches" aria-label="Popular searches">
+                    <span class="quickLabel">Try</span>
+                    <button type="button" data-term="pasta">pasta</button>
+                    <button type="button" data-term="chicken">chicken</button>
+                    <button type="button" data-term="salmon">salmon</button>
+                    <button type="button" data-term="mushroom">mushroom</button>
+                </div>
+
+                <label class="categoryRow" for="categorySelect">
+                    <span>Or browse the shelves</span>
+                    <select id="categorySelect">
+                        <option value="">Choose a category</option>
+                    </select>
+                </label>
+            </div>
 
             <p id="status" class="status" role="status"></p>
             <div id="results" class="results"></div>
@@ -100,6 +115,7 @@
                     <button id="clearPlan" class="textButton" type="button">Clear the whole plan</button>
                 </div>
             </div>
+            <div id="planSummary" class="planSummary" aria-live="polite"></div>
             <div class="planScroll">
                 <div id="planner"></div>
             </div>
