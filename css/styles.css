@@ -13,6 +13,7 @@
     --display: "Bodoni Moda", Didot, Georgia, serif;
     --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
     --hand: "Caveat", cursive;
+    --coralDark: #c94e26;
 }
 
 * {
@@ -48,6 +49,30 @@ a {
 :focus-visible {
     outline: 2px solid var(--orange);
     outline-offset: 3px;
+}
+
+::selection {
+    background: var(--orange);
+    color: #fff;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(30, 77, 53, .06);
+}
+
+::-webkit-scrollbar-thumb {
+    border: 2px solid var(--cream);
+    border-radius: 999px;
+    background: rgba(30, 77, 53, .45);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--orange);
 }
 
 button {
@@ -1114,5 +1139,327 @@ footer p {
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
+    }
+}
+
+/* ---------- Refinements ---------- */
+
+.pageTexture {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: .16;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+.masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 6px 24px rgba(15, 36, 24, .12);
+}
+
+.navLinks a {
+    position: relative;
+    padding: .35rem 0;
+}
+
+.navLinks a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 100%;
+    bottom: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: right .2s ease;
+}
+
+.navLinks a:hover::after,
+.navLinks a.isActive::after {
+    right: 0;
+}
+
+.navLinks a.isActive {
+    opacity: 1;
+    color: var(--gold);
+}
+
+.section {
+    scroll-margin-top: 4.75rem;
+}
+
+/* Search */
+
+.searchField {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 180px;
+}
+
+.searchIcon {
+    position: absolute;
+    left: .2rem;
+    color: var(--orange);
+    font-size: 1.3rem;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.searchForm input {
+    width: 100%;
+    padding-left: 1.75rem;
+}
+
+.searchForm:focus-within {
+    border-color: var(--orange);
+}
+
+.searchBelow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.quickSearches {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    flex-wrap: wrap;
+}
+
+.quickLabel {
+    color: var(--muted);
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.quickSearches button {
+    padding: 0 0 2px;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
+    background: none;
+    color: var(--green);
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.quickSearches button:hover,
+.quickSearches button.isActive {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.categoryRow {
+    margin: 0;
+}
+
+/* Loading placeholders */
+
+.skeletonCard {
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: var(--paper);
+}
+
+.skeletonBlock {
+    background: #eee3ce;
+    animation: pulse 1.3s ease-in-out infinite;
+}
+
+.skeletonImage {
+    aspect-ratio: 4 / 3;
+}
+
+.skeletonLines {
+    padding: 1rem;
+}
+
+.skeletonLine {
+    height: 12px;
+    margin-bottom: .7rem;
+}
+
+.skeletonLine.short {
+    width: 45%;
+}
+
+.skeletonLine.tall {
+    width: 80%;
+    height: 18px;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: .55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Cards */
+
+.recipeCard {
+    cursor: pointer;
+}
+
+.recipeCard:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+}
+
+/* Planner */
+
+.planSummary {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    padding: .9rem 1rem;
+    border: 1px solid rgba(253, 246, 232, .18);
+    background: rgba(253, 246, 232, .06);
+    flex-wrap: wrap;
+}
+
+.planSummaryText strong {
+    display: block;
+    color: var(--gold);
+    font-family: var(--display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+.planSummaryText span {
+    display: block;
+    margin-top: .25rem;
+    color: rgba(253, 246, 232, .65);
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.planMeter {
+    flex: 1;
+    max-width: 260px;
+    height: 3px;
+    background: rgba(253, 246, 232, .16);
+    overflow: hidden;
+}
+
+.planMeterFill {
+    height: 100%;
+    background: var(--gold);
+    transition: width .4s ease;
+}
+
+.planMeal {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    text-align: left;
+}
+
+.planThumb {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(253, 246, 232, .25);
+    object-fit: cover;
+}
+
+/* Shopping */
+
+.shoppingSummary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.shoppingProgressBar {
+    flex: 1;
+    min-width: 120px;
+    height: 3px;
+    background: rgba(30, 77, 53, .16);
+    overflow: hidden;
+}
+
+.shoppingProgressFill {
+    height: 100%;
+    background: var(--green);
+    transition: width .4s ease;
+}
+
+.shoppingCount {
+    color: var(--green);
+    font-family: var(--display);
+    font-size: 1.05rem;
+    white-space: nowrap;
+}
+
+.shoppingReset {
+    padding: 0 0 2px;
+    border-bottom: 1px solid currentColor;
+    color: var(--coralDark);
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.shoppingReset[hidden] {
+    display: none;
+}
+
+.emptyState {
+    padding: 1.75rem 1rem;
+    border-top: 1px solid #ddcda9;
+    border-bottom: 1px solid #ddcda9;
+}
+
+.emptyTitle {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    line-height: 1.1;
+}
+
+.emptyState .note {
+    margin-top: .35rem;
+}
+
+/* Responsive */
+
+@media (max-width: 960px) {
+    .planMeter {
+        order: 3;
+        max-width: none;
+        width: 100%;
+    }
+}
+
+@media (max-width: 620px) {
+    .searchField {
+        min-width: 100%;
+    }
+
+    .planSummary {
+        padding: .85rem;
     }
 }
